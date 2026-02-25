@@ -1,0 +1,134 @@
+// VulnLabX - Database schema for challenges, progress, and audit.
+// For local training only. Do not deploy to production.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  clerkUserId  String   @unique
+  displayName  String?
+  email        String?
+  isAdmin      Boolean  @default(false)
+  joinedAt     DateTime @default(now())
+
+  progress        UserProgress[]
+  attempts        Attempt[]
+  hintsUsed       HintUsed[]
+  solutionUnlocks SolutionUnlock[]
+}
+
+model Challenge {
+  id                 String   @id @default(cuid())
+  slug               String   @unique
+  title              String
+  description        String
+  vulnerabilityType  String   // e.g. "sql-injection", "xss", "csrf"
+  instructions       String?  @db.Text
+  createdAt          DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  variants   ChallengeVariant[]
+}
+
+model ChallengeVariant {
+  id           String   @id @default(cuid())
+  challengeId  String
+  challenge    Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  difficulty   String   // Easy | Medium | Intermediate | Hard | VeryHard
+  points       Int      @default(10)
+  hintTexts    String[] // JSON array of hint strings
+  metadata     Json?    // extra config per variant
+  maxHints     Int      @default(3)
+
+  progress        UserProgress[]
+  attempts        Attempt[]
+  hintsUsed       HintUsed[]
+  solution        Solution?
+  solutionUnlocks SolutionUnlock[]
+
+  @@unique([challengeId, difficulty])
+}
+
+model UserProgress {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challengeVariantId String
+  challengeVariant  ChallengeVariant @relation(fields: [challengeVariantId], references: [id], onDelete: Cascade)
+  completedAt       DateTime @default(now())
+  points            Int
+  hintsUsedCount    Int      @default(0)
+
+  @@unique([userId, challengeVariantId])
+}
+
+model Attempt {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challengeVariantId String
+  challengeVariant  ChallengeVariant @relation(fields: [challengeVariantId], references: [id], onDelete: Cascade)
+  flagSubmitted     String   // never store plaintext canonical flag; store submitted value for audit
+  success           Boolean
+  timestamp         DateTime @default(now())
+  ip                String?
+}
+
+model HintUsed {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challengeVariantId String
+  challengeVariant  ChallengeVariant @relation(fields: [challengeVariantId], references: [id], onDelete: Cascade)
+  hintIndex         Int
+  timestamp         DateTime @default(now())
+}
+
+model AdminLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  details   Json?
+  timestamp DateTime @default(now())
+}
+
+model AcademyArticle {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  title      String
+  category   String
+  content    String   @db.Text
+  difficulty String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Solution {
+  id                String   @id @default(cuid())
+  challengeVariantId String   @unique
+  challengeVariant   ChallengeVariant @relation(fields: [challengeVariantId], references: [id], onDelete: Cascade)
+  content           String   @db.Text
+  unlockCost        Int      @default(50)
+  cooldownMinutes   Int      @default(30)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model SolutionUnlock {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challengeVariantId String
+  challengeVariant   ChallengeVariant @relation(fields: [challengeVariantId], references: [id], onDelete: Cascade)
+  unlockedAt        DateTime @default(now())
+
+  @@unique([userId, challengeVariantId])
+}

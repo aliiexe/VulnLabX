@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #070708;
+  --surface: #0f1113;
+  --surface-elevated: #121317;
+  --accent: #ff4000;
+  --text-primary: #e6e6e6;
+  --text-secondary: #9aa0a6;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Native form controls use accent color */
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+/* Accent button */
+.btn-primary {
+  @apply bg-accent text-white font-medium px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-accent-muted focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background;
+}
+
+/* Secondary button */
+.btn-secondary {
+  @apply rounded-lg border border-white/10 bg-surface-elevated px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-white/20 focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50;
+}
+
+/* Form controls – match platform style */
+.input-appearance {
+  @apply w-full rounded-lg border border-white/10 bg-surface-elevated px-3 py-2.5 text-sm text-text-primary placeholder:text-text-secondary transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 focus:ring-offset-0 focus:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+select.input-appearance {
+  @apply appearance-none bg-[length:1rem_1rem] bg-[right_0.75rem_center] bg-no-repeat pr-10;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239aa0a6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* Custom radio wrapper – use with .radio-appearance on label wrapping input type=radio */
+.radio-appearance {
+  @apply flex cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-surface-elevated/50 px-4 py-2.5 text-sm text-text-primary transition-colors hover:bg-white/5 has-[:checked]:border-accent/50 has-[:checked]:bg-accent/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent/50;
+}
+.radio-appearance input {
+  @apply cursor-pointer;
+}
+
+/* Checkbox label – use .checkbox-appearance on label wrapping input type=checkbox */
+.checkbox-appearance {
+  @apply inline-flex cursor-pointer items-center gap-2 text-sm text-text-secondary;
+}
+.checkbox-appearance input {
+  @apply cursor-pointer;
+}
+
+/* Card */
+.card {
+  @apply bg-surface border border-white/5 rounded-xl p-6 shadow-sm transition-all duration-200 hover:border-white/10 hover:shadow-md;
+}
+
+.card-elevated {
+  @apply bg-surface-elevated border border-white/10 rounded-xl p-6 shadow-md;
+}
+
+/* Difficulty pill colors */
+.pill-easy { @apply bg-emerald-500/15 text-emerald-400 border border-emerald-500/25; }
+.pill-medium { @apply bg-amber-500/15 text-amber-400 border border-amber-500/25; }
+.pill-hard { @apply bg-rose-500/15 text-rose-400 border border-rose-500/25; }
+
+/* Landing animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out forwards;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-500 { animation-delay: 500ms; }
+.animation-delay-600 { animation-delay: 600ms; }
+.animation-delay-700 { animation-delay: 700ms; }
+.animation-delay-800 { animation-delay: 800ms; }
+.animation-fill-both { animation-fill-mode: both; }
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; box-shadow: 0 0 0 0 rgba(255, 64, 0, 0.2); }
+  50% { opacity: 1; box-shadow: 0 0 12px 2px rgba(255, 64, 0, 0.15); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes attack-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+@keyframes attack-line {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  50% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.animate-attack-pulse {
+  animation: attack-pulse 2s ease-in-out infinite;
+}
+.animate-attack-line {
+  animation: attack-line 1.5s ease-out forwards;
+}
+
+/* Landing: subtle moving grid */
+@keyframes landing-grid-move {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(24px, 24px); }
+}
+
+.landing-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: landing-grid-move 24s linear infinite;
+}
+
+/* Landing: noise texture overlay */
+.landing-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Academy article markdown: spacing and code/table styling */
+.academy-content {
+  --tw-prose-body: theme("colors.text-secondary");
+  --tw-prose-headings: theme("colors.text-primary");
+  --tw-prose-links: theme("colors.accent");
+  --tw-prose-bold: theme("colors.text-primary");
+  --tw-prose-code: theme("colors.accent");
+}
+.academy-content h1 { @apply mt-10 mb-4 text-2xl font-semibold text-text-primary; }
+.academy-content h2 { @apply mt-10 mb-3 text-xl font-semibold text-text-primary; }
+.academy-content h3 { @apply mt-8 mb-2 text-lg font-medium text-text-primary; }
+.academy-content p { @apply my-4 leading-relaxed text-text-secondary; }
+.academy-content ul, .academy-content ol { @apply my-4 pl-6 text-text-secondary; }
+.academy-content li { @apply my-1 leading-relaxed; }
+.academy-content li::marker { @apply text-text-secondary; }
+.academy-content pre {
+  @apply my-6 overflow-x-auto rounded-lg border border-white/10 bg-surface-elevated p-4 text-sm;
+}
+.academy-content pre code {
+  @apply bg-transparent p-0 text-text-primary font-mono;
+  font-size: inherit;
+}
+.academy-content :not(pre) > code {
+  @apply rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-accent;
+}
+.academy-content table {
+  @apply my-6 w-full border-collapse text-sm text-text-secondary;
+}
+.academy-content th {
+  @apply border-b border-white/10 pb-2 pr-4 text-left font-semibold text-text-primary;
+}
+.academy-content td {
+  @apply border-b border-white/5 py-3 pr-4;
+}
+.academy-content tr:last-child td { @apply border-b-0; }
+.academy-content a { @apply text-accent hover:underline; }
+.academy-content strong { @apply font-semibold text-text-primary; }
+.academy-content hr { @apply my-8 border-white/10; }
+.academy-content blockquote { @apply my-4 border-l-4 border-white/20 pl-4 italic text-text-secondary; }
